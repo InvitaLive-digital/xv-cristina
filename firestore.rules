@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Álbum de cada invitación: eventos/<nombre>/fotos/<foto>
+    match /eventos/{evento}/fotos/{foto} {
+      // Cualquiera con el enlace puede ver las fotos
+      allow read: if true;
+      // Solo se crean fotos con imagen + miniatura JPEG de tamaño limitado; nadie puede borrar ni cambiar
+      allow create: if request.resource.data.keys().hasOnly(['image', 'thumb', 'createdAt'])
+                    && request.resource.data.image is string
+                    && request.resource.data.image.matches('^data:image/jpeg;base64,.*')
+                    && request.resource.data.image.size() < 700000
+                    && request.resource.data.thumb is string
+                    && request.resource.data.thumb.size() < 80000
+                    && request.resource.data.createdAt == request.time;
+    }
+  }
+}

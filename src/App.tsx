@@ -4,6 +4,7 @@ import { MusicIcon } from "./components/Icons";
 import Menu from "./components/Menu";
 import useMusic from "./hooks/useMusic";
 import useReveal from "./hooks/useReveal";
+import AlbumSection from "./sections/AlbumSection";
 import Countdown from "./sections/Countdown";
 import Cover from "./sections/Cover";
 import DateTime from "./sections/DateTime";
@@ -50,7 +51,7 @@ export default function App() {
         </>
       )}
 
-      {/* Flujo: invitación con sobre cerrado → sobre abierto → quinceañera → sus palabras → cuenta → fecha → mensaje → ubicación → vestimenta → confirmar → fotos */}
+      {/* Flujo: invitación con sobre cerrado → sobre abierto → quinceañera → sus palabras → cuenta → fecha → mensaje → ubicación → vestimenta → confirmar → fotos → álbum */}
       <Hero stage={stage} onOpen={open} />
       {opened && (
         <>
@@ -63,6 +64,7 @@ export default function App() {
           <DressCode />
           <Rsvp />
           <Photos />
+          <AlbumSection />
         </>
       )}
     </main>

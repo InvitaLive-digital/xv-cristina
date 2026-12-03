@@ -29,7 +29,7 @@ export function DressIllustration({ className = "" }: OrnamentProps) {
       <ellipse cx="53" cy="29" rx="5" ry="2.6" fill="var(--color-celeste-300)" />
       <path d="M30 27Q35 31 40 26 45 31 50 27L48 46H32Z" fill={`url(#${id})`} />
       <path
-        d="M32 46C26 70 13 94 5 110Q12 116 20 112 27 117 34 113 40 118 46 113 53 117 60 112 68 116 75 110 67 94 54 70 48 46Z"
+        d="M32 46C26 70 13 94 5 110Q12 116 20 112 27 117 34 113 40 118 46 113 53 117 60 112 68 116 75 110C67 94 54 70 48 46Z"
         fill={`url(#${id})`}
       />
       <path

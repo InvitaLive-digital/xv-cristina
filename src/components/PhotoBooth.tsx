@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../asset";
+import { albumEnabled, uploadToAlbum } from "../album";
 import { invitation } from "../invitation";
 import { CloseIcon } from "./Icons";
 
@@ -133,6 +134,7 @@ export default function PhotoBooth() {
   const galleryRef = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<{ url: string; file: File } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [upload, setUpload] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   // Libera la foto anterior de la memoria cuando se reemplaza o se cierra.
   useEffect(() => {
@@ -151,6 +153,7 @@ export default function PhotoBooth() {
       const blob = await composePhoto(source);
       const file = new File([blob], `xv-${invitation.firstName.toLowerCase()}.jpg`, { type: "image/jpeg" });
       setResult({ url: URL.createObjectURL(blob), file });
+      setUpload("idle");
     } finally {
       URL.revokeObjectURL(source);
       setBusy(false);
@@ -162,6 +165,17 @@ export default function PhotoBooth() {
   const share = () => {
     if (!result) return;
     navigator.share({ files: [result.file], title: `XV años de ${invitation.firstName}` }).catch(() => {});
+  };
+
+  const sendToAlbum = async () => {
+    if (!result) return;
+    setUpload("sending");
+    try {
+      await uploadToAlbum(result.file);
+      setUpload("done");
+    } catch {
+      setUpload("error");
+    }
   };
 
   return (
@@ -193,6 +207,22 @@ export default function PhotoBooth() {
             </button>
             <img src={result.url} alt="Tu foto con el marco de los XV años" className="photo-result" />
             <div className="mt-5 flex flex-wrap justify-center gap-3">
+              {albumEnabled && (
+                <button
+                  type="button"
+                  className="pill-button"
+                  onClick={sendToAlbum}
+                  disabled={upload === "sending" || upload === "done"}
+                >
+                  {upload === "sending"
+                    ? "Subiendo…"
+                    : upload === "done"
+                      ? "¡En el álbum! ✓"
+                      : upload === "error"
+                        ? "Reintentar"
+                        : "Subir al álbum"}
+                </button>
+              )}
               {canShare && (
                 <button type="button" className="pill-button" onClick={share}>
                   Compartir

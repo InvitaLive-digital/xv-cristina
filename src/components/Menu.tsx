@@ -11,6 +11,7 @@ const items = [
   ["vestimenta", "vestimenta", "Código de vestimenta"],
   ["confirmar", "confirmar", "Confirmar asistencia"],
   ["fotos", "fotos", "Comparte tus fotos"],
+  ["album", "corazon", "Nuestros recuerdos"],
 ];
 
 // Botón ☰ que abre el índice de la invitación a pantalla completa.
