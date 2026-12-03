@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../asset";
 import { albumEnabled, uploadToAlbum } from "../album";
@@ -138,8 +138,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number) {
 
 // Botones de cámara y galería: el invitado obtiene su foto con el marco de los XV.
 export default function PhotoBooth() {
-  const cameraRef = useRef<HTMLInputElement>(null);
-  const galleryRef = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<{ url: string; file: File } | null>(null);
   const [busy, setBusy] = useState(false);
   const [upload, setUpload] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -148,16 +146,16 @@ export default function PhotoBooth() {
     null,
   );
 
-  // Efecto al tocar: onda de luz desde el punto tocado; luego abre la cámara o la galería.
-  const press = (which: "camera" | "gallery") => (event: React.MouseEvent<HTMLButtonElement>) => {
+  // Efecto al tocar: onda de luz desde el punto tocado. La cámara o galería la abre el propio
+  // <label> (sin código), que es lo único que Safari en iPhone respeta siempre.
+  const press = (which: "camera" | "gallery") => (event: React.PointerEvent<HTMLLabelElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setPressed({ which, x: event.clientX - rect.left, y: event.clientY - rect.top, key: Date.now() });
     setTimeout(() => setPressed(null), 700);
-    (which === "camera" ? cameraRef : galleryRef).current?.click();
   };
 
   const buttonClass = (which: "camera" | "gallery") =>
-    `photo-button ${pressed?.which === which ? "is-pressed" : pressed ? "is-dimmed" : ""}`;
+    `photo-button ${pressed?.which === which ? "is-pressed" : pressed ? "is-dimmed" : ""} ${busy ? "is-busy" : ""}`;
 
   const ripple = (which: "camera" | "gallery") =>
     pressed?.which === which && (
@@ -212,19 +210,32 @@ export default function PhotoBooth() {
   return (
     <>
       {/* Cámara (abre la cámara frontal en el celular) y galería (elige una foto ya tomada). */}
-      <input ref={cameraRef} type="file" accept="image/*" capture="user" className="hidden" onChange={onPick} />
-      <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={onPick} />
       <div className="mt-7 flex flex-col items-center gap-5">
-        <button type="button" className={buttonClass("camera")} onClick={press("camera")} disabled={busy}>
+        <label className={buttonClass("camera")} onPointerDown={press("camera")}>
+          <input
+            type="file"
+            accept="image/*"
+            capture="user"
+            className="sr-only"
+            onChange={onPick}
+            disabled={busy}
+          />
           {ripple("camera")}
           <span aria-hidden="true" className="text-2xl">📷</span>
           {busy ? "Preparando tu foto…" : "Tómate una foto"}
-        </button>
-        <button type="button" className={buttonClass("gallery")} onClick={press("gallery")} disabled={busy}>
+        </label>
+        <label className={buttonClass("gallery")} onPointerDown={press("gallery")}>
+          <input
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={onPick}
+            disabled={busy}
+          />
           {ripple("gallery")}
           <span aria-hidden="true" className="text-2xl">🖼️</span>
           Sube tu foto
-        </button>
+        </label>
       </div>
       {notice && <p className="type-body mt-3 text-center text-[1.05rem] italic">{notice}</p>}
 

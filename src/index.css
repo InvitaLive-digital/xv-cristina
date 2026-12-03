@@ -897,8 +897,21 @@
   transform: scale(0.96);
 }
 
-.photo-button:disabled {
+.photo-button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.photo-button.is-busy {
+  pointer-events: none;
   opacity: 0.7;
+}
+
+/* Muestra el anillo de foco al navegar con teclado. */
+.photo-button:has(input:focus-visible) {
+  outline: 3px solid var(--color-lago-700);
+  outline-offset: 4px;
 }
 
 /* El botón elegido se hunde, brilla y lo recorre un destello plateado. */
