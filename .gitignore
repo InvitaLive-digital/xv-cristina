@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Imagen antigua sin uso (se conserva solo en local)
+public/swan-lake-invitation.png
