@@ -86,7 +86,7 @@ async function composePhoto(photoUrl: string): Promise<Blob> {
   drawCorner(ctx, cornerBottomLeft, 0, H - (cornerBottomLeft.height / cornerBottomLeft.width) * cw, cw);
   drawCorner(ctx, cornerBottomRight, W - cw, H - (cornerBottomRight.height / cornerBottomRight.width) * cw, cw);
 
-  // Tiara y textos: "Mis XV años" (con XV en romana), nombre y fecha corta.
+  // Tiara y textos: frase, nombre y fecha corta.
   const crownW = 130;
   ctx.drawImage(crown, (W - crownW) / 2, H - 395, crownW, (crown.height / crown.width) * crownW);
 
@@ -96,22 +96,25 @@ async function composePhoto(photoUrl: string): Promise<Blob> {
   ctx.shadowColor = "rgba(255, 255, 255, 0.95)";
   ctx.shadowBlur = 14;
 
+  // "Yo estuve en los XV de": frase desde el invitado, con XV en romana.
   const lineY = H - 245;
-  ctx.font = '60px "Pinyon Script"';
-  const mis = ctx.measureText("Mis ").width;
-  const anos = ctx.measureText(" años").width;
-  ctx.font = '500 82px "Cormorant Garamond"';
-  const xv = ctx.measureText("XV").width;
-  let x = W / 2 - (mis + xv + anos) / 2;
+  const before = "Yo estuve en los ";
+  const after = " de";
+  ctx.font = '54px "Pinyon Script"';
+  const wBefore = ctx.measureText(before).width;
+  const wAfter = ctx.measureText(after).width;
+  ctx.font = '500 72px "Cormorant Garamond"';
+  const wXv = ctx.measureText("XV").width;
+  let x = W / 2 - (wBefore + wXv + wAfter) / 2;
   ctx.textAlign = "left";
-  ctx.font = '60px "Pinyon Script"';
-  ctx.fillText("Mis ", x, lineY);
-  x += mis;
-  ctx.font = '500 82px "Cormorant Garamond"';
+  ctx.font = '54px "Pinyon Script"';
+  ctx.fillText(before, x, lineY);
+  x += wBefore;
+  ctx.font = '500 72px "Cormorant Garamond"';
   ctx.fillText("XV", x, lineY);
-  x += xv;
-  ctx.font = '60px "Pinyon Script"';
-  ctx.fillText(" años", x, lineY);
+  x += wXv;
+  ctx.font = '54px "Pinyon Script"';
+  ctx.fillText(after, x, lineY);
 
   ctx.textAlign = "center";
   ctx.font = '112px "Pinyon Script"';
