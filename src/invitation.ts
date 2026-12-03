@@ -12,6 +12,8 @@ export const invitation = {
 
   // Imagen de la portada (en public/). Puede ser la ilustración o una foto real.
   coverImage: "/img/quinceanera.webp",
+  // Frase corta de la portada, junto a la quinceañera.
+  coverPhrase: "Un sueño a orillas del lago está por hacerse realidad",
 
   // Fecha y hora de inicio con zona horaria (-05:00 Perú, -06:00 México).
   date: new Date("2026-12-29T19:00:00-05:00"),

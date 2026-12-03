@@ -455,16 +455,71 @@
   }
 }
 
-.cover-title {
+/* Halo de luz compartido por el título y la frase para que se lean sobre el cielo. */
+.cover-title,
+.cover-note {
   position: absolute;
   z-index: 2;
-  top: 9svh;
-  right: max(3%, calc(50% - 300px));
-  width: min(60%, 300px);
+  isolation: isolate;
   text-align: center;
   text-shadow:
     0 0 10px #fff,
     0 0 26px rgba(255, 255, 255, 0.85);
+}
+
+.cover-title::before,
+.cover-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8% -14%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.4) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  filter: blur(4px);
+}
+
+/* Celular: título grande centrado arriba; frase y fecha a la derecha, junto a la quinceañera. */
+.cover-title {
+  top: 7svh;
+  left: 50%;
+  width: min(92%, 400px);
+  translate: -50% 0;
+}
+
+.cover-note {
+  top: 52svh;
+  right: 4%;
+  width: min(46%, 220px);
+}
+
+.cover-note .type-invite {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+/* Computadora: título y frase en la columna derecha. */
+@media (min-width: 768px) {
+  .cover-title {
+    top: 8svh;
+    right: max(3%, calc(50% - 300px));
+    left: auto;
+    width: min(46%, 400px);
+    translate: none;
+  }
+
+  .cover-note {
+    top: 62svh;
+    right: max(3%, calc(50% - 300px));
+    width: min(46%, 400px);
+  }
+
+  .cover-note .type-invite {
+    font-size: 1.6rem;
+  }
 }
 
 /* ---------- Pantallas ---------- */
