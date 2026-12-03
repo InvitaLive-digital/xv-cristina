@@ -14,7 +14,7 @@ export const invitation = {
   coverImage: "/img/quinceanera.webp",
 
   // Fecha y hora de inicio con zona horaria (-05:00 Perú, -06:00 México).
-  date: new Date("2026-12-29T19:00:00-06:00"),
+  date: new Date("2026-12-29T19:00:00-05:00"),
   durationHours: 6,
   weekday: "Martes",
   dateLong: "29 de diciembre de 2026",
