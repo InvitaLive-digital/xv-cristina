@@ -10,6 +10,7 @@ import DateTime from "./sections/DateTime";
 import DressCode from "./sections/DressCode";
 import Hero, { type HeroStage } from "./sections/Hero";
 import Location from "./sections/Location";
+import GirlMessage from "./sections/GirlMessage";
 import Message from "./sections/Message";
 import Photos from "./sections/Photos";
 import Rsvp from "./sections/Rsvp";
@@ -49,11 +50,12 @@ export default function App() {
         </>
       )}
 
-      {/* Flujo: invitación con sobre cerrado → sobre abierto → quinceañera → cuenta → fecha → mensaje → ubicación → vestimenta → confirmar → fotos */}
+      {/* Flujo: invitación con sobre cerrado → sobre abierto → quinceañera → sus palabras → cuenta → fecha → mensaje → ubicación → vestimenta → confirmar → fotos */}
       <Hero stage={stage} onOpen={open} />
       {opened && (
         <>
           <Cover />
+          <GirlMessage />
           <Countdown />
           <DateTime />
           <Message />

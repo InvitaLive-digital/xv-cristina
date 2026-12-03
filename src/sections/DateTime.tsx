@@ -10,7 +10,7 @@ export default function DateTime() {
 
   return (
     <Screen id="fecha" next="mensaje">
-      <ScreenTitle icon="calendario" title="Fecha del evento" />
+      <ScreenTitle icon="calendario" title="Guarda la fecha" />
       <div className="ornate-frame mx-auto mt-6 max-w-[290px] text-center">
         <p className="type-label">{invitation.weekday}</p>
         {day ? (

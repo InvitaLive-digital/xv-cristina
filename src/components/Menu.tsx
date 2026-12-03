@@ -3,6 +3,7 @@ import { CloseIcon, Icon } from "./Icons";
 import { Flourish } from "./Ornaments";
 
 const items = [
+  ["palabras", "corazon", "Desde mi corazón"],
   ["cuenta", "cuenta_regresiva", "Cuenta regresiva"],
   ["fecha", "calendario", "Fecha del evento"],
   ["mensaje", "corazon", "Mensaje de mis papás"],

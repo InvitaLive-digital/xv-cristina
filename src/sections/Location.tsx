@@ -8,7 +8,7 @@ export default function Location() {
 
   return (
     <Screen id="ubicacion" next="vestimenta">
-      <ScreenTitle icon="ubicacion" title="Ubicación" />
+      <ScreenTitle icon="ubicacion" title="¿Dónde nos vemos?" />
       <div className="mt-4 text-center">
         <p className="type-data">{venue.name}</p>
         <p className="type-body">{venue.address}</p>

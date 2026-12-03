@@ -6,7 +6,7 @@ import { invitation } from "../invitation";
 export default function Message() {
   return (
     <Screen id="mensaje" next="ubicacion">
-      <ScreenTitle icon="corazon" title="Mensaje de mis papás" />
+      <ScreenTitle icon="corazon" title="Unas palabras de mis papás" />
       <div className="type-body mx-auto mt-6 max-w-[300px] space-y-4 text-center">
         {invitation.parentsMessage.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

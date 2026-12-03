@@ -21,13 +21,13 @@ export default function Photos() {
         <footer className="credit">
           Invitación digital por{" "}
           <a href="https://www.instagram.com/invitalive/" target="_blank" rel="noreferrer">
-            <InstagramIcon className="h-3.5 w-3.5" />
+            <InstagramIcon className="h-5 w-5" />
             invitalive
           </a>
         </footer>
       }
     >
-      <ScreenTitle icon="fotos" title="Comparte tus fotos" />
+      <ScreenTitle icon="fotos" title="Comparte la magia" />
       <p className="type-body mx-auto mt-5 max-w-[280px] text-center">
         Ayúdanos a guardar los recuerdos más bonitos de este día.
       </p>

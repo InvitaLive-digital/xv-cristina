@@ -11,7 +11,7 @@ export default function Countdown() {
     <Screen id="cuenta" next="fecha">
       <div className="text-center">
         <img src={asset("/img/corona.webp")} alt="" aria-hidden="true" className="mx-auto w-28" />
-        <h2 className="type-title mt-2 text-6xl">Faltan</h2>
+        <h2 className="type-title mt-2 text-5xl">¡Ya falta poquito!</h2>
         <div className="countdown" aria-label="Cuenta regresiva para el evento">
           {countdown.map(({ label, value }) => (
             <div className="countdown-card" key={label}>

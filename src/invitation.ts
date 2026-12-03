@@ -4,6 +4,10 @@ const firstName = "Cristina";
 export const invitation = {
   firstName,
   lastName: "Quiñones",
+  // Palabras de la quinceañera (pantalla "Desde mi corazón"). Mejor si las escribe ella.
+  girlMessage:
+    "Hoy cierro un capítulo lleno de sueños y abro uno nuevo con mucha ilusión. Nada me haría más feliz que compartir este momento contigo.",
+
   parents: "Laura Quiñones y Alejandro Ruiz",
   parentsMessage: [
     `Con inmensa alegría y gratitud, te invitamos a acompañarnos en la celebración de los XV años de nuestra hija ${firstName}.`,
@@ -13,7 +17,7 @@ export const invitation = {
   // Imagen de la portada (en public/). Puede ser la ilustración o una foto real.
   coverImage: "/img/quinceanera.webp",
   // Frase corta de la portada, junto a la quinceañera.
-  coverPhrase: "Un sueño a orillas del lago está por hacerse realidad",
+  coverPhrase: "Un sueño está por hacerse realidad",
 
   // Fecha y hora de inicio con zona horaria (-05:00 Perú, -06:00 México).
   date: new Date("2026-12-29T19:00:00-05:00"),
@@ -32,12 +36,16 @@ export const invitation = {
 
   dressCode: {
     title: "Elegante de noche",
-    note: "Celeste y plata reservados para la quinceañera",
+    // Colores del vestido de la quinceañera: los invitados deben evitarlos.
+    reserved: [
+      { name: "Celeste", color: "#b8cde8" },
+      { name: "Plata", color: "linear-gradient(135deg, #f4f6f9, #c2c7d0 55%, #9ea7b3)" },
+    ],
   },
 
   rsvp: {
     deadline: "10 de diciembre",
-    whatsapp: "5215558672094", // Código de país + número, sin "+" ni espacios.
+    whatsapp: "51927602272", // Código de país + número, sin "+" ni espacios.
   },
 
   // Música de fondo (en public/audio/). Suena al abrir el sobre.
