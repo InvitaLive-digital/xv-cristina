@@ -128,6 +128,14 @@ async function composePhoto(photoUrl: string): Promise<Blob> {
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob!), "image/jpeg", 0.9));
 }
 
+// Rechaza la promesa si tarda más de `ms`, para que ningún botón quede trabado.
+function withTimeout<T>(promise: Promise<T>, ms: number) {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms)),
+  ]);
+}
+
 // Botones de cámara y galería: el invitado obtiene su foto con el marco de los XV.
 export default function PhotoBooth() {
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -135,6 +143,26 @@ export default function PhotoBooth() {
   const [result, setResult] = useState<{ url: string; file: File } | null>(null);
   const [busy, setBusy] = useState(false);
   const [upload, setUpload] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [notice, setNotice] = useState("");
+  const [pressed, setPressed] = useState<{ which: "camera" | "gallery"; x: number; y: number; key: number } | null>(
+    null,
+  );
+
+  // Efecto al tocar: onda de luz desde el punto tocado; luego abre la cámara o la galería.
+  const press = (which: "camera" | "gallery") => (event: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPressed({ which, x: event.clientX - rect.left, y: event.clientY - rect.top, key: Date.now() });
+    setTimeout(() => setPressed(null), 700);
+    (which === "camera" ? cameraRef : galleryRef).current?.click();
+  };
+
+  const buttonClass = (which: "camera" | "gallery") =>
+    `photo-button ${pressed?.which === which ? "is-pressed" : pressed ? "is-dimmed" : ""}`;
+
+  const ripple = (which: "camera" | "gallery") =>
+    pressed?.which === which && (
+      <span key={pressed.key} className="photo-ripple" style={{ left: pressed.x, top: pressed.y }} aria-hidden="true" />
+    );
 
   // Libera la foto anterior de la memoria cuando se reemplaza o se cierra.
   useEffect(() => {
@@ -148,12 +176,15 @@ export default function PhotoBooth() {
     event.target.value = "";
     if (!picked) return;
     setBusy(true);
+    setNotice("");
     const source = URL.createObjectURL(picked);
     try {
-      const blob = await composePhoto(source);
+      const blob = await withTimeout(composePhoto(source), 20_000);
       const file = new File([blob], `xv-${invitation.firstName.toLowerCase()}.jpg`, { type: "image/jpeg" });
       setResult({ url: URL.createObjectURL(blob), file });
       setUpload("idle");
+    } catch {
+      setNotice("No pudimos abrir esa foto. Intenta con otra o tómala de nuevo.");
     } finally {
       URL.revokeObjectURL(source);
       setBusy(false);
@@ -171,7 +202,7 @@ export default function PhotoBooth() {
     if (!result) return;
     setUpload("sending");
     try {
-      await uploadToAlbum(result.file);
+      await withTimeout(uploadToAlbum(result.file), 45_000);
       setUpload("done");
     } catch {
       setUpload("error");
@@ -183,16 +214,19 @@ export default function PhotoBooth() {
       {/* Cámara (abre la cámara frontal en el celular) y galería (elige una foto ya tomada). */}
       <input ref={cameraRef} type="file" accept="image/*" capture="user" className="hidden" onChange={onPick} />
       <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={onPick} />
-      <div className="mt-6 flex flex-col items-center gap-3">
-        <button type="button" className="pill-button" onClick={() => cameraRef.current?.click()} disabled={busy}>
-          <span aria-hidden="true" className="text-lg">📷</span>
+      <div className="mt-7 flex flex-col items-center gap-5">
+        <button type="button" className={buttonClass("camera")} onClick={press("camera")} disabled={busy}>
+          {ripple("camera")}
+          <span aria-hidden="true" className="text-2xl">📷</span>
           {busy ? "Preparando tu foto…" : "Tómate una foto"}
         </button>
-        <button type="button" className="pill-button" onClick={() => galleryRef.current?.click()} disabled={busy}>
-          <span aria-hidden="true" className="text-lg">🖼️</span>
+        <button type="button" className={buttonClass("gallery")} onClick={press("gallery")} disabled={busy}>
+          {ripple("gallery")}
+          <span aria-hidden="true" className="text-2xl">🖼️</span>
           Sube tu foto
         </button>
       </div>
+      {notice && <p className="type-body mt-3 text-center text-[1.05rem] italic">{notice}</p>}
 
       {result &&
         createPortal(
@@ -222,6 +256,11 @@ export default function PhotoBooth() {
                         ? "Reintentar"
                         : "Subir al álbum"}
                 </button>
+              )}
+              {upload === "error" && (
+                <p className="w-full text-center text-sm text-white">
+                  No se pudo subir. Revisa tu conexión a internet y vuelve a intentarlo.
+                </p>
               )}
               {canShare && (
                 <button type="button" className="pill-button" onClick={share}>
