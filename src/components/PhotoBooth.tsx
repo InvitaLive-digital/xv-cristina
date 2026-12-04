@@ -146,9 +146,9 @@ export default function PhotoBooth() {
     null,
   );
 
-  // Efecto al tocar: onda de luz desde el punto tocado. La cámara o galería la abre el propio
-  // <label> (sin código), que es lo único que Safari en iPhone respeta siempre.
-  const press = (which: "camera" | "gallery") => (event: React.PointerEvent<HTMLLabelElement>) => {
+  // Efecto al tocar: onda de luz desde el punto tocado. Se activa en el "click" (no al apoyar
+  // el dedo): Safari en iPhone cancela el toque si la pantalla cambia al apoyar el dedo.
+  const press = (which: "camera" | "gallery") => (event: React.MouseEvent<HTMLInputElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setPressed({ which, x: event.clientX - rect.left, y: event.clientY - rect.top, key: Date.now() });
     setTimeout(() => setPressed(null), 700);
@@ -211,31 +211,37 @@ export default function PhotoBooth() {
     <>
       {/* Cámara (abre la cámara frontal en el celular) y galería (elige una foto ya tomada). */}
       <div className="mt-7 flex flex-col items-center gap-5">
-        <label className={buttonClass("camera")} onPointerDown={press("camera")}>
+        <div className={buttonClass("camera")}>
+          {ripple("camera")}
+          <span aria-hidden="true" className="text-2xl">📷</span>
+          {busy ? "Preparando tu foto…" : "Tómate una foto"}
+          {/* Selector invisible encima de todo el botón: el dedo lo toca directamente. */}
           <input
             type="file"
             accept="image/*"
             capture="user"
-            className="sr-only"
+            className="photo-input"
+            aria-label="Tómate una foto"
+            onClick={press("camera")}
             onChange={onPick}
             disabled={busy}
           />
-          {ripple("camera")}
-          <span aria-hidden="true" className="text-2xl">📷</span>
-          {busy ? "Preparando tu foto…" : "Tómate una foto"}
-        </label>
-        <label className={buttonClass("gallery")} onPointerDown={press("gallery")}>
-          <input
-            type="file"
-            accept="image/*"
-            className="sr-only"
-            onChange={onPick}
-            disabled={busy}
-          />
+        </div>
+        <div className={buttonClass("gallery")}>
           {ripple("gallery")}
           <span aria-hidden="true" className="text-2xl">🖼️</span>
           Sube tu foto
-        </label>
+          {/* Selector invisible encima de todo el botón: el dedo lo toca directamente. */}
+          <input
+            type="file"
+            accept="image/*"
+            className="photo-input"
+            aria-label="Sube tu foto"
+            onClick={press("gallery")}
+            onChange={onPick}
+            disabled={busy}
+          />
+        </div>
       </div>
       {notice && <p className="type-body mt-3 text-center text-[1.05rem] italic">{notice}</p>}
 
